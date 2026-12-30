@@ -1,0 +1,459 @@
+<!-- ... existing code ... -->
+  <!-- Navegación principal por pestañas -->
+  <nav class="sticky top-[148px] sm:top-[132px] z-20 bg-black border-b border-neutral-800 px-2 py-2" aria-label="Secciones principales">
+    <div class="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+      <button type="button" data-tab="sugerencias"
+        class="tab-btn py-3 px-2 rounded-xl font-extrabold text-sm sm:text-base bg-[#00e676] text-black text-center transition">
+        Sugerencias
+      </button>
+      <button type="button" data-tab="patrones"
+        class="tab-btn py-3 px-2 rounded-xl font-bold text-sm sm:text-base bg-[#121212] text-neutral-200 border border-neutral-800 hover:border-neutral-600 text-center transition">
+        Patrones
+      </button>
+      <button type="button" data-tab="buscador"
+        class="tab-btn py-3 px-2 rounded-xl font-bold text-sm sm:text-base bg-[#121212] text-neutral-200 border border-neutral-800 hover:border-neutral-600 text-center transition">
+        Buscador
+      </button>
+      <button type="button" data-tab="historial"
+        class="tab-btn py-3 px-2 rounded-xl font-bold text-sm sm:text-base bg-[#121212] text-neutral-200 border border-neutral-800 hover:border-neutral-600 text-center transition">
+        Historial
+      </button>
+      <button id="btn-abrir-exportar" type="button"
+        class="col-span-2 sm:col-span-1 py-3 px-2 rounded-xl font-extrabold text-sm sm:text-base bg-[#ffd600] text-black text-center hover:bg-yellow-300 transition">
+        Exportar PWA
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 space-y-6">
+
+    <!-- PESTAÑA 0: SUGERENCIAS ESTADÍSTICAS Y DE PATRONES -->
+    <section id="panel-sugerencias" class="space-y-5">
+      <div class="oled-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-black text-white">Pesos del motor de sugerencias</h2>
+            <p id="resumen-pesos" class="text-xs sm:text-sm text-[#00e676] font-bold tabular-nums">
+              Normalizado: 45% Transición · 30% Frecuencia · 25% Atraso
+            </p>
+          </div>
+          <button id="btn-reset-pesos" type="button"
+            class="bg-neutral-800 hover:bg-neutral-700 text-white font-bold px-3.5 py-2 rounded-xl text-sm transition">
+            Restaurar 45/30/25
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-black border border-neutral-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="peso-transicion" class="text-[#00e676]">Transición / Patrones</label>
+              <span id="val-peso-transicion" class="tabular-nums">45</span>
+            </div>
+            <input id="peso-transicion" type="range" min="0" max="100" value="45" class="w-full accent-[#00e676]" />
+          </div>
+          <div class="bg-black border border-neutral-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="peso-frecuencia" class="text-[#ffd600]">Frecuencia (30)</label>
+              <span id="val-peso-frecuencia" class="tabular-nums">30</span>
+            </div>
+            <input id="peso-frecuencia" type="range" min="0" max="100" value="30" class="w-full accent-[#ffd600]" />
+          </div>
+          <div class="bg-black border border-neutral-800 rounded-xl p-3.5 space-y-2">
+            <div class="flex justify-between text-sm font-bold">
+              <label for="peso-atraso" class="text-sky-400">Atraso / Sequía</label>
+              <span id="val-peso-atraso" class="tabular-nums">25</span>
+            </div>
+            <input id="peso-atraso" type="range" min="0" max="100" value="25" class="w-full accent-sky-400" />
+          </div>
+        </div>
+      </div>
+
+      <div class="oled-card-active rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p id="sugerencias-base" class="text-sm font-bold text-[#00e676]"></p>
+            <h3 class="text-xl sm:text-2xl font-black text-white">Top sugerencias históricas</h3>
+          </div>
+          <button id="btn-leer-sugerencias" type="button"
+            class="bg-[#00e676] hover:bg-[#00c864] text-black font-extrabold py-2.5 px-4 rounded-xl text-sm sm:text-base flex items-center gap-2 transition">
+            <span>🔊</span>
+            <span>Leer sugerencias</span>
+          </button>
+        </div>
+
+        <div id="grid-sugerencias" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+
+        <p class="text-xs text-neutral-400 border-t border-neutral-800 pt-3">
+          Sugerencias descriptivas basadas en transición, frecuencia reciente y atraso histórico. No garantizan resultados futuros.
+        </p>
+      </div>
+    </section>
+
+    <!-- PESTAÑA 1: PATRONES (DESPUÉS DE...) -->
+    <section id="panel-patrones" class="hidden space-y-5">
+<!-- ... existing code ... -->
+  <!-- Modal para importar JSON o CSV real (2021-2026) -->
+  <div id="modal-importar" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+<!-- ... existing code ... -->
+  </div>
+
+  <!-- Modal de Exportación del Paquete PWA para GitHub Pages -->
+  <div id="modal-exportar" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="oled-card rounded-2xl max-w-3xl w-full p-5 space-y-4 border-neutral-700 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-xl font-black text-white">Exportar Paquete PWA (GitHub Pages)</h3>
+          <p class="text-xs text-neutral-400">Versión de caché automática para forzar actualización en Chrome del Galaxy A32.</p>
+        </div>
+        <button id="btn-cerrar-exportar" type="button" class="text-neutral-400 hover:text-white text-2xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-export-file="manifest" class="export-tab-btn px-3.5 py-2 rounded-xl text-sm font-extrabold bg-[#00e676] text-black">manifest.json</button>
+        <button type="button" data-export-file="sw" class="export-tab-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-neutral-800 text-white">sw.js</button>
+        <button type="button" data-export-file="datos" class="export-tab-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-neutral-800 text-white">datos.json</button>
+        <button type="button" data-export-file="guia" class="export-tab-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-neutral-800 text-white">Guía GitHub Pages</button>
+      </div>
+
+      <textarea id="textarea-exportar" rows="11" readonly
+        class="w-full bg-black border border-neutral-700 rounded-xl p-3 text-xs sm:text-sm font-mono text-[#00e676] outline-none"></textarea>
+
+      <div id="estado-exportar" class="text-sm font-semibold text-[#ffd600] min-h-[1.25rem]"></div>
+
+      <div class="flex flex-wrap justify-end gap-2">
+        <button id="btn-copiar-exportar" type="button"
+          class="bg-neutral-800 hover:bg-neutral-700 text-white font-bold px-4 py-2.5 rounded-xl">
+          Copiar contenido
+        </button>
+        <button id="btn-descargar-exportar" type="button"
+          class="bg-[#ffd600] hover:bg-yellow-300 text-black font-extrabold px-5 py-2.5 rounded-xl">
+          Descargar archivo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// ... existing code ...
+    const STORAGE_KEYS = {
+      DRAWS: 'bolita_florida_draws_v1',
+      FAVS: 'bolita_florida_favs_v1',
+      WEIGHTS: 'bolita_florida_weights_v1'
+    };
+
+    const DEFAULT_WEIGHTS = { transition: 45, frequency: 30, overdue: 25 };
+
+    let draws = loadDraws();
+    let favorites = loadFavorites();
+    let weights = loadWeights();
+    let activeTab = 'sugerencias';
+    let activeExportKey = 'manifest';
+    let lastSpokenSummary = '';
+    let lastSuggestionsSummary = '';
+// ... existing code ...
+    function saveFavorites() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.FAVS, JSON.stringify(favorites));
+      } catch {}
+    }
+
+    function loadWeights() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.WEIGHTS);
+        const parsed = raw ? JSON.parse(raw) : DEFAULT_WEIGHTS;
+        return {
+          transition: Number(parsed.transition ?? DEFAULT_WEIGHTS.transition),
+          frequency: Number(parsed.frequency ?? DEFAULT_WEIGHTS.frequency),
+          overdue: Number(parsed.overdue ?? DEFAULT_WEIGHTS.overdue)
+        };
+      } catch {
+        return { ...DEFAULT_WEIGHTS };
+      }
+    }
+
+    function saveWeights() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.WEIGHTS, JSON.stringify(weights));
+      } catch {}
+    }
+
+    function getNormalizedWeights() {
+      const sum = (weights.transition || 0) + (weights.frequency || 0) + (weights.overdue || 0);
+      if (sum <= 0) return { transition: 0.45, frequency: 0.3, overdue: 0.25 };
+      return {
+        transition: weights.transition / sum,
+        frequency: weights.frequency / sum,
+        overdue: weights.overdue / sum,
+        pctTransition: Math.round((weights.transition / sum) * 100),
+        pctFrequency: Math.round((weights.frequency / sum) * 100),
+        pctOverdue: Math.round((weights.overdue / sum) * 100)
+      };
+    }
+// ... existing code ...
+      const top3Text = ranked.slice(0, 3)
+        .map(r => `${r.label}, ${r.count} ${r.count === 1 ? 'vez' : 'veces'}`)
+        .join('; ');
+      lastSpokenSummary = `Después del ${query}, en modo ${modeLabel}, los principales patrones son: ${top3Text}.`;
+    }
+
+    // =========================================================================
+    // 3B. MOTOR DE SUGERENCIAS PONDERADAS (TRANSICIÓN + FRECUENCIA + ATRASO)
+    // =========================================================================
+    function renderSuggestions() {
+      const normW = getNormalizedWeights();
+      document.getElementById('peso-transicion').value = weights.transition;
+      document.getElementById('peso-frecuencia').value = weights.frequency;
+      document.getElementById('peso-atraso').value = weights.overdue;
+      document.getElementById('val-peso-transicion').textContent = weights.transition;
+      document.getElementById('val-peso-frecuencia').textContent = weights.frequency;
+      document.getElementById('val-peso-atraso').textContent = weights.overdue;
+      document.getElementById('resumen-pesos').textContent =
+        `Normalizado: ${normW.pctTransition}% Transición · ${normW.pctFrequency}% Frecuencia · ${normW.pctOverdue}% Atraso`;
+
+      const ordered = [...draws].sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return a.draw === 'Midday' ? -1 : 1;
+      });
+
+      const lastDraw = ordered[ordered.length - 1];
+      const recentWindow = ordered.slice(-30);
+      const totalDraws = ordered.length || 1;
+
+      const scoreEntity = (extractor, candidates) => {
+        const transMap = new Map();
+        let transTotal = 0;
+        if (lastDraw) {
+          const refKey = extractor(lastDraw.pick3);
+          for (let i = 0; i < ordered.length - 1; i++) {
+            if (extractor(ordered[i].pick3) === refKey) {
+              const nextKey = extractor(ordered[i + 1].pick3);
+              transMap.set(nextKey, (transMap.get(nextKey) || 0) + 1);
+              transTotal += 1;
+            }
+          }
+        }
+
+        const freqMap = new Map();
+        recentWindow.forEach(d => {
+          const k = extractor(d.pick3);
+          freqMap.set(k, (freqMap.get(k) || 0) + 1);
+        });
+
+        const lastSeenIdx = new Map();
+        ordered.forEach((d, idx) => lastSeenIdx.set(extractor(d.pick3), idx));
+
+        return candidates.map(key => {
+          const tScore = transTotal ? (transMap.get(key) || 0) / transTotal : 0;
+          const fScore = (freqMap.get(key) || 0) / (recentWindow.length || 1);
+          const seenIdx = lastSeenIdx.has(key) ? lastSeenIdx.get(key) : -1;
+          const gap = seenIdx >= 0 ? (ordered.length - 1 - seenIdx) : totalDraws;
+          const oScore = Math.min(1, gap / Math.max(10, totalDraws * 0.35));
+          const score = (tScore * normW.transition) + (fScore * normW.frequency) + (oScore * normW.overdue);
+          return { key, score, gap };
+        }).sort((a, b) => b.score - a.score).slice(0, 3);
+      };
+
+      const allFijos = Array.from({ length: 100 }, (_, i) => String(i).padStart(2, '0'));
+      const allLineas = Array.from({ length: 10 }, (_, i) => `${i}0-${i}9`);
+      const uniquePick3 = Array.from(new Set(ordered.map(d => normalizePick3(d.pick3))));
+
+      const topFijos = scoreEntity(getFijo, allFijos);
+      const topLineas = scoreEntity(getLinea, allLineas);
+      const topPick3 = scoreEntity(normalizePick3, uniquePick3);
+
+      document.getElementById('sugerencias-base').textContent =
+        lastDraw ? `Basado en último sorteo: ${normalizePick3(lastDraw.pick3)} (${lastDraw.date} · ${lastDraw.draw})` : 'Sin sorteos';
+
+      const makeCard = (title, items, prefix) => `
+        <div class="bg-black border border-neutral-800 rounded-xl p-3.5 space-y-2.5">
+          <div class="text-xs font-black uppercase tracking-wider text-[#ffd600]">${title}</div>
+          ${items.map((it, i) => `
+            <div class="flex items-center justify-between border-b border-neutral-900 pb-2 last:border-b-0 last:pb-0">
+              <div>
+                <span class="text-[#00e676] font-black mr-1.5">#${i + 1}</span>
+                <span class="font-black text-lg text-white tabular-nums">${prefix}${it.key}</span>
+                <div class="text-[11px] text-neutral-400">Atraso: ${it.gap} sorteos</div>
+              </div>
+              <span class="text-xs font-bold bg-neutral-900 text-neutral-200 px-2.5 py-1 rounded-lg tabular-nums">
+                ${(it.score * 100).toFixed(1)} pts
+              </span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('grid-sugerencias').innerHTML =
+        makeCard('Fijos (2 cifras)', topFijos, 'Fijo ') +
+        makeCard('Líneas (decenas)', topLineas, 'Línea ') +
+        makeCard('Corridos (3 cifras)', topPick3, '');
+
+      lastSuggestionsSummary =
+        `Sugerencias principales: fijos ${topFijos.map(x => x.key).join(', ')}; ` +
+        `líneas ${topLineas.map(x => x.key).join(', ')}; ` +
+        `corridos ${topPick3.map(x => x.key).join(', ')}.`;
+    }
+// ... existing code ...
+    // =========================================================================
+    // 5B. EXPORTACIÓN DE PAQUETE PWA (manifest.json, sw.js, datos.json, guía)
+    // =========================================================================
+    function buildExportPayload(key) {
+      const cacheVersion = `bolita-florida-v${new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+      if (key === 'manifest') {
+        return {
+          filename: 'manifest.json',
+          content: JSON.stringify({
+            name: 'Bolita Florida Pick 3',
+            short_name: 'Bolita Florida',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            background_color: '#000000',
+            theme_color: '#000000',
+            icons: [
+              { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+              { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }
+            ]
+          }, null, 2)
+        };
+      }
+      if (key === 'sw') {
+        return {
+          filename: 'sw.js',
+          content: [
+            `const CACHE_NAME = '${cacheVersion}';`,
+            `const ASSETS = ['./', './index.html', './manifest.json', './datos.json'];`,
+            `self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS))); });`,
+            `self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))); self.clients.claim(); });`,
+            `self.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((res) => res || fetch(e.request))); });`
+          ].join('\n')
+        };
+      }
+      if (key === 'datos') {
+        return {
+          filename: 'datos.json',
+          content: JSON.stringify(draws, null, 2)
+        };
+      }
+      return {
+        filename: 'GUIA-GITHUB-PAGES.txt',
+        content: [
+          '1. Sube a la raíz del repositorio: index.html, manifest.json, sw.js, datos.json, icon-192.png y icon-512.png.',
+          '2. Activa Settings -> Pages -> Deploy from a branch (main / root).',
+          `3. El sw.js generado usa ${cacheVersion} para forzar actualización en Chrome del Galaxy A32.`,
+          '4. Si el ícono anterior no cambia, borra el acceso directo, abre Chrome y recarga con conexión.'
+        ].join('\n')
+      };
+    }
+
+    function renderExportTextarea() {
+      const payload = buildExportPayload(activeExportKey);
+      document.getElementById('textarea-exportar').value = payload.content;
+      document.querySelectorAll('.export-tab-btn').forEach(btn => {
+        const active = btn.dataset.exportFile === activeExportKey;
+        btn.className = active
+          ? 'export-tab-btn px-3.5 py-2 rounded-xl text-sm font-extrabold bg-[#00e676] text-black'
+          : 'export-tab-btn px-3.5 py-2 rounded-xl text-sm font-bold bg-neutral-800 text-white';
+      });
+    }
+
+    // =========================================================================
+    // 6. NAVEGACIÓN, ACCESIBILIDAD Y ARRANQUE
+    // =========================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      ['sugerencias', 'patrones', 'buscador', 'historial'].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (!btn.dataset.tab) return;
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'tab-btn py-3 px-2 rounded-xl font-extrabold text-sm sm:text-base bg-[#00e676] text-black text-center transition'
+          : 'tab-btn py-3 px-2 rounded-xl font-bold text-sm sm:text-base bg-[#121212] text-neutral-200 border border-neutral-800 hover:border-neutral-600 text-center transition';
+      });
+    }
+// ... existing code ...
+      // Botones de voz
+      document.getElementById('btn-leer-global').addEventListener('click', () => {
+        if (activeTab === 'sugerencias') {
+          leerTextoSeguro(lastSuggestionsSummary || 'Calculando sugerencias.');
+        } else if (activeTab === 'patrones') {
+          leerTextoSeguro(lastSpokenSummary || 'Analiza un número para escuchar los patrones.');
+        } else if (activeTab === 'buscador') {
+          leerTextoSeguro(`Tienes ${favorites.length} favoritos guardados y ${draws.length} sorteos en el historial.`);
+        } else {
+          leerTextoSeguro(`Historial cargado con ${draws.length} sorteos de Bolita Florida.`);
+        }
+      });
+      document.getElementById('btn-leer-sugerencias').addEventListener('click', () => {
+        leerTextoSeguro(lastSuggestionsSummary || 'Calculando sugerencias.');
+      });
+      document.getElementById('btn-leer-patrones').addEventListener('click', () => {
+        leerTextoSeguro(lastSpokenSummary || 'Analiza un número para escuchar los patrones.');
+      });
+      document.getElementById('btn-detener-voz').addEventListener('click', detenerVoz);
+
+      // Sliders de pesos del motor de sugerencias
+      ['transicion', 'frecuencia', 'atraso'].forEach(key => {
+        const input = document.getElementById(`peso-${key}`);
+        input.addEventListener('input', () => {
+          weights[key] = Number(input.value);
+          saveWeights();
+          renderSuggestions();
+        });
+      });
+      document.getElementById('btn-reset-pesos').addEventListener('click', () => {
+        weights = { ...DEFAULT_WEIGHTS };
+        saveWeights();
+        renderSuggestions();
+      });
+// ... existing code ...
+      // Modal exportar PWA
+      const exportModal = document.getElementById('modal-exportar');
+      document.getElementById('btn-abrir-exportar').addEventListener('click', () => {
+        document.getElementById('estado-exportar').textContent = '';
+        renderExportTextarea();
+        exportModal.classList.remove('hidden');
+        exportModal.classList.add('flex');
+      });
+      document.getElementById('btn-cerrar-exportar').addEventListener('click', () => {
+        exportModal.classList.add('hidden');
+        exportModal.classList.remove('flex');
+      });
+      document.querySelectorAll('.export-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeExportKey = btn.dataset.exportFile;
+          renderExportTextarea();
+        });
+      });
+      document.getElementById('btn-copiar-exportar').addEventListener('click', () => {
+        const ta = document.getElementById('textarea-exportar');
+        ta.select();
+        document.execCommand('copy');
+        document.getElementById('estado-exportar').textContent = 'Copiado al portapapeles.';
+      });
+      document.getElementById('btn-descargar-exportar').addEventListener('click', () => {
+        const payload = buildExportPayload(activeExportKey);
+        const blob = new Blob([payload.content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = payload.filename;
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById('estado-exportar').textContent = `Descargado: ${payload.filename}`;
+      });
+
+      // Render inicial
+      renderQuickChips();
+      renderSuggestions();
+      analyzePatterns();
+      renderFavorites();
+      renderSearch();
+      renderHistory();
+      switchTab('sugerencias');
+    });
+  </script>
+</body>
+</html>

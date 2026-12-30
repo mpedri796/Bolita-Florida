@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0" />
+  <meta name="theme-color" content="#090D16" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Bolita Florida" />
+  <title>Bolita Florida</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <style>
+    :root {
+      --bg: #090D16;
+      --card: #121A2B;
+      --card-border: #243352;
+      --text: #FFFFFF;
+      --muted: #B8C7E0;
+      --gold: #F5B82E;
+      --gold-dark: #B57F0A;
+      --blue: #1D4ED8;
+      --blue-bright: #3B82F6;
+      --green: #16A34A;
+      --scale: 1;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .app {
+      width: 100%;
+      max-width: 412px;
+      padding: 14px 12px 28px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #162442 0%, #0E172A 100%);
+      border: 2px solid var(--gold-dark);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .header img {
+      width: 58px;
+      height: 58px;
+      border-radius: 14px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .header-text h1 {
+      margin: 0;
+      font-size: calc(22px * var(--scale));
+      color: var(--gold);
+      line-height: 1.1;
+      letter-spacing: 0.3px;
+    }
+    .header-text p {
+      margin: 4px 0 0;
+      font-size: calc(13px * var(--scale));
+      color: var(--muted);
+    }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn-action {
+      min-height: 54px;
+      border: none;
+      border-radius: 14px;
+      font-size: calc(15px * var(--scale));
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      color: #FFFFFF;
+    }
+    .btn-voice {
+      background: var(--green);
+      box-shadow: 0 4px 0 #0F6E32;
+    }
+    .btn-font {
+      background: #2563EB;
+      box-shadow: 0 4px 0 #1E40AF;
+    }
+    .btn-action:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .section-label {
+      font-size: calc(14px * var(--scale));
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 10px 0 8px 2px;
+    }
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .btn-day {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: calc(15px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-day.active {
+      background: var(--gold);
+      color: #090D16;
+      border-color: #FFF;
+      font-weight: 900;
+    }
+    .tanda-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .btn-tanda {
+      min-height: 52px;
+      border-radius: 12px;
+      border: 2px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      font-size: calc(14px * var(--scale));
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-tanda.active {
+      background: var(--blue-bright);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: calc(19px * var(--scale));
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card.frec h2 { color: #4ADE80; }
+    .card.atras h2 { color: #FBBF24; }
+    .balls-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ball-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #0B1120;
+      border: 1px solid #22314F;
+      border-radius: 14px;
+      padding: 8px 12px;
+    }
+    .ball {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: calc(28px * var(--scale));
+      font-weight: 900;
+      flex-shrink: 0;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+      background: radial-gradient(circle at 30% 30%, #3B82F6, #1E3A8A 70%, #0F172A 100%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .ball-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ball-main {
+      font-size: calc(19px * var(--scale));
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .ball-sub {
+      font-size: calc(14px * var(--scale));
+      color: var(--muted);
+    }
+    .footer {
+      text-align: center;
+      font-size: calc(13px * var(--scale));
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <img src="icon-192.png" alt="Bolita Florida" />
+      <div class="header-text">
+        <h1>Bolita Florida</h1>
+        <p>Pick 3 Fijo · Últimos 5 años</p>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button class="btn-action btn-voice" id="btnVoice">🔊 Leer en voz</button>
+      <button class="btn-action btn-font" id="btnFont">A+ Letra grande</button>
+    </div>
+
+    <div class="section-label">1. Elige el día</div>
+    <div class="days-grid" id="daysGrid"></div>
+
+    <div class="section-label">2. Elige la tanda</div>
+    <div class="tanda-grid">
+      <button class="btn-tanda active" data-tanda="todo">Todo el día</button>
+      <button class="btn-tanda" data-tanda="mediodia">Mediodía</button>
+      <button class="btn-tanda" data-tanda="noche">Noche</button>
+    </div>
+
+    <div class="card frec">
+      <h2>🔥 Los 5 que más salen</h2>
+      <div class="balls-list" id="frecList"></div>
+    </div>
+
+    <div class="card atras">
+      <h2>⏳ Los 5 más atrasados</h2>
+      <div class="balls-list" id="atrasList"></div>
+    </div>
+
+    <div class="footer">
+      Datos: 29/12/2021 al 28/12/2026<br />
+      Toca un día arriba para cambiar al instante.
+    </div>
+  </div>
+
+  <script>
+    const DATA = {"Lunes": {"nombre": "Lunes", "todo": {"frecuentes": [{"fijo": "43", "veces": 13, "ultima": "2026-08-10"}, {"fijo": "65", "veces": 12, "ultima": "2026-12-21"}, {"fijo": "93", "veces": 11, "ultima": "2026-07-13"}, {"fijo": "60", "veces": 11, "ultima": "2026-01-26"}, {"fijo": "05", "veces": 10, "ultima": "2026-07-27"}], "atrasados": [{"fijo": "68", "dias": 1428, "ultima": "2023-01-30"}, {"fijo": "12", "dias": 1337, "ultima": "2023-05-01"}, {"fijo": "27", "dias": 1239, "ultima": "2023-08-07"}, {"fijo": "49", "dias": 1169, "ultima": "2023-10-16"}, {"fijo": "38", "dias": 1092, "ultima": "2024-01-01"}]}, "mediodia": {"frecuentes": [{"fijo": "65", "veces": 9, "ultima": "2026-12-21"}, {"fijo": "29", "veces": 8, "ultima": "2025-08-04"}, {"fijo": "93", "veces": 7, "ultima": "2026-07-13"}, {"fijo": "05", "veces": 6, "ultima": "2026-07-20"}, {"fijo": "24", "veces": 5, "ultima": "2026-11-30"}], "atrasados": [{"fijo": "25", "dias": 999999, "ultima": "Nunca"}, {"fijo": "27", "dias": 999999, "ultima": "Nunca"}, {"fijo": "86", "dias": 999999, "ultima": "Nunca"}, {"fijo": "87", "dias": 999999, "ultima": "Nunca"}, {"fijo": "94", "dias": 999999, "ultima": "Nunca"}]}, "noche": {"frecuentes": [{"fijo": "43", "veces": 9, "ultima": "2026-08-10"}, {"fijo": "00", "veces": 6, "ultima": "2026-09-14"}, {"fijo": "06", "veces": 6, "ultima": "2026-03-30"}, {"fijo": "60", "veces": 6, "ultima": "2025-10-27"}, {"fijo": "34", "veces": 6, "ultima": "2025-10-20"}], "atrasados": [{"fijo": "07", "dias": 999999, "ultima": "Nunca"}, {"fijo": "12", "dias": 999999, "ultima": "Nunca"}, {"fijo": "15", "dias": 999999, "ultima": "Nunca"}, {"fijo": "35", "dias": 999999, "ultima": "Nunca"}, {"fijo": "45", "dias": 999999, "ultima": "Nunca"}]}}, "Martes": {"nombre": "Martes", "todo": {"frecuentes": [{"fijo": "22", "veces": 13, "ultima": "2026-04-07"}, {"fijo": "56", "veces": 9, "ultima": "2026-10-20"}, {"fijo": "68", "veces": 9, "ultima": "2026-10-13"}, {"fijo": "95", "veces": 9, "ultima": "2026-10-06"}, {"fijo": "75", "veces": 9, "ultima": "2026-08-11"}], "atrasados": [{"fijo": "80", "dias": 1364, "ultima": "2023-04-04"}, {"fijo": "10", "dias": 1098, "ultima": "2023-12-26"}, {"fijo": "20", "dias": 1042, "ultima": "2024-02-20"}, {"fijo": "29", "dias": 1014, "ultima": "2024-03-19"}, {"fijo": "51", "dias": 937, "ultima": "2024-06-04"}]}, "mediodia": {"frecuentes": [{"fijo": "22", "veces": 8, "ultima": "2026-04-07"}, {"fijo": "17", "veces": 7, "ultima": "2026-11-10"}, {"fijo": "89", "veces": 7, "ultima": "2026-06-16"}, {"fijo": "68", "veces": 5, "ultima": "2026-10-13"}, {"fijo": "55", "veces": 5, "ultima": "2026-08-25"}], "atrasados": [{"fijo": "08", "dias": 999999, "ultima": "Nunca"}, {"fijo": "57", "dias": 999999, "ultima": "Nunca"}, {"fijo": "84", "dias": 999999, "ultima": "Nunca"}, {"fijo": "93", "dias": 999999, "ultima": "Nunca"}, {"fijo": "51", "dias": 1700, "ultima": "2022-05-03"}]}, "noche": {"frecuentes": [{"fijo": "95", "veces": 7, "ultima": "2026-10-06"}, {"fijo": "34", "veces": 7, "ultima": "2026-03-03"}, {"fijo": "31", "veces": 6, "ultima": "2026-11-24"}, {"fijo": "88", "veces": 6, "ultima": "2026-11-10"}, {"fijo": "09", "veces": 5, "ultima": "2026-09-01"}], "atrasados": [{"fijo": "03", "dias": 999999, "ultima": "Nunca"}, {"fijo": "07", "dias": 999999, "ultima": "Nunca"}, {"fijo": "12", "dias": 999999, "ultima": "Nunca"}, {"fijo": "29", "dias": 999999, "ultima": "Nunca"}, {"fijo": "53", "dias": 999999, "ultima": "Nunca"}]}}, "Miercoles": {"nombre": "Miércoles", "todo": {"frecuentes": [{"fijo": "35", "veces": 12, "ultima": "2026-10-28"}, {"fijo": "19", "veces": 11, "ultima": "2026-09-16"}, {"fijo": "59", "veces": 10, "ultima": "2026-07-15"}, {"fijo": "54", "veces": 9, "ultima": "2026-12-16"}, {"fijo": "00", "veces": 9, "ultima": "2026-10-14"}], "atrasados": [{"fijo": "75", "dias": 1762, "ultima": "2022-03-02"}, {"fijo": "92", "dias": 1475, "ultima": "2022-12-14"}, {"fijo": "98", "dias": 1314, "ultima": "2023-05-24"}, {"fijo": "09", "dias": 1279, "ultima": "2023-06-28"}, {"fijo": "96", "dias": 1244, "ultima": "2023-08-02"}]}, "mediodia": {"frecuentes": [{"fijo": "35", "veces": 8, "ultima": "2025-10-08"}, {"fijo": "00", "veces": 7, "ultima": "2026-10-14"}, {"fijo": "21", "veces": 7, "ultima": "2025-01-01"}, {"fijo": "70", "veces": 6, "ultima": "2026-09-23"}, {"fijo": "57", "veces": 6, "ultima": "2026-05-20"}], "atrasados": [{"fijo": "04", "dias": 999999, "ultima": "Nunca"}, {"fijo": "09", "dias": 999999, "ultima": "Nunca"}, {"fijo": "18", "dias": 999999, "ultima": "Nunca"}, {"fijo": "37", "dias": 999999, "ultima": "Nunca"}, {"fijo": "67", "dias": 999999, "ultima": "Nunca"}]}, "noche": {"frecuentes": [{"fijo": "19", "veces": 6, "ultima": "2026-06-03"}, {"fijo": "16", "veces": 6, "ultima": "2026-05-13"}, {"fijo": "58", "veces": 6, "ultima": "2025-10-01"}, {"fijo": "66", "veces": 5, "ultima": "2026-09-09"}, {"fijo": "29", "veces": 5, "ultima": "2026-08-26"}], "atrasados": [{"fijo": "10", "dias": 999999, "ultima": "Nunca"}, {"fijo": "14", "dias": 999999, "ultima": "Nunca"}, {"fijo": "72", "dias": 999999, "ultima": "Nunca"}, {"fijo": "75", "dias": 999999, "ultima": "Nunca"}, {"fijo": "79", "dias": 999999, "ultima": "Nunca"}]}}, "Jueves": {"nombre": "Jueves", "todo": {"frecuentes": [{"fijo": "61", "veces": 15, "ultima": "2026-04-23"}, {"fijo": "00", "veces": 11, "ultima": "2026-12-03"}, {"fijo": "41", "veces": 10, "ultima": "2026-07-16"}, {"fijo": "68", "veces": 9, "ultima": "2026-10-29"}, {"fijo": "11", "veces": 9, "ultima": "2026-08-27"}], "atrasados": [{"fijo": "76", "dias": 1537, "ultima": "2022-10-13"}, {"fijo": "12", "dias": 1488, "ultima": "2022-12-01"}, {"fijo": "57", "dias": 1313, "ultima": "2023-05-25"}, {"fijo": "94", "dias": 1138, "ultima": "2023-11-16"}, {"fijo": "02", "dias": 1068, "ultima": "2024-01-25"}]}, "mediodia": {"frecuentes": [{"fijo": "61", "veces": 8, "ultima": "2026-04-23"}, {"fijo": "00", "veces": 7, "ultima": "2026-12-03"}, {"fijo": "93", "veces": 6, "ultima": "2026-07-30"}, {"fijo": "83", "veces": 6, "ultima": "2026-04-09"}, {"fijo": "85", "veces": 6, "ultima": "2025-11-20"}], "atrasados": [{"fijo": "19", "dias": 999999, "ultima": "Nunca"}, {"fijo": "46", "dias": 999999, "ultima": "Nunca"}, {"fijo": "57", "dias": 999999, "ultima": "Nunca"}, {"fijo": "58", "dias": 999999, "ultima": "Nunca"}, {"fijo": "67", "dias": 999999, "ultima": "Nunca"}]}, "noche": {"frecuentes": [{"fijo": "11", "veces": 7, "ultima": "2026-08-27"}, {"fijo": "41", "veces": 7, "ultima": "2026-06-18"}, {"fijo": "61", "veces": 7, "ultima": "2025-07-17"}, {"fijo": "10", "veces": 6, "ultima": "2026-04-23"}, {"fijo": "67", "veces": 6, "ultima": "2024-02-22"}], "atrasados": [{"fijo": "35", "dias": 999999, "ultima": "Nunca"}, {"fijo": "38", "dias": 999999, "ultima": "Nunca"}, {"fijo": "76", "dias": 999999, "ultima": "Nunca"}, {"fijo": "95", "dias": 999999, "ultima": "Nunca"}, {"fijo": "99", "dias": 999999, "ultima": "Nunca"}]}}, "Viernes": {"nombre": "Viernes", "todo": {"frecuentes": [{"fijo": "95", "veces": 12, "ultima": "2026-12-18"}, {"fijo": "53", "veces": 10, "ultima": "2026-12-25"}, {"fijo": "70", "veces": 10, "ultima": "2026-05-01"}, {"fijo": "84", "veces": 10, "ultima": "2026-02-13"}, {"fijo": "28", "veces": 9, "ultima": "2026-09-25"}], "atrasados": [{"fijo": "47", "dias": 1753, "ultima": "2022-03-11"}, {"fijo": "40", "dias": 1242, "ultima": "2023-08-04"}, {"fijo": "48", "dias": 1193, "ultima": "2023-09-22"}, {"fijo": "65", "dias": 1116, "ultima": "2023-12-08"}, {"fijo": "42", "dias": 1025, "ultima": "2024-03-08"}]}, "mediodia": {"frecuentes": [{"fijo": "28", "veces": 8, "ultima": "2026-09-25"}, {"fijo": "95", "veces": 7, "ultima": "2026-12-18"}, {"fijo": "89", "veces": 7, "ultima": "2025-10-10"}, {"fijo": "53", "veces": 6, "ultima": "2026-12-25"}, {"fijo": "70", "veces": 6, "ultima": "2026-05-01"}], "atrasados": [{"fijo": "08", "dias": 999999, "ultima": "Nunca"}, {"fijo": "40", "dias": 999999, "ultima": "Nunca"}, {"fijo": "59", "dias": 999999, "ultima": "Nunca"}, {"fijo": "61", "dias": 999999, "ultima": "Nunca"}, {"fijo": "65", "dias": 999999, "ultima": "Nunca"}]}, "noche": {"frecuentes": [{"fijo": "77", "veces": 7, "ultima": "2024-08-30"}, {"fijo": "55", "veces": 6, "ultima": "2026-08-14"}, {"fijo": "61", "veces": 6, "ultima": "2026-07-03"}, {"fijo": "11", "veces": 6, "ultima": "2025-11-21"}, {"fijo": "54", "veces": 5, "ultima": "2026-10-16"}], "atrasados": [{"fijo": "16", "dias": 999999, "ultima": "Nunca"}, {"fijo": "27", "dias": 999999, "ultima": "Nunca"}, {"fijo": "47", "dias": 999999, "ultima": "Nunca"}, {"fijo": "72", "dias": 999999, "ultima": "Nunca"}, {"fijo": "86", "dias": 999999, "ultima": "Nunca"}]}}, "Sabado": {"nombre": "Sábado", "todo": {"frecuentes": [{"fijo": "50", "veces": 9, "ultima": "2026-12-26"}, {"fijo": "92", "veces": 9, "ultima": "2026-12-12"}, {"fijo": "85", "veces": 9, "ultima": "2026-10-03"}, {"fijo": "82", "veces": 9, "ultima": "2026-08-15"}, {"fijo": "13", "veces": 9, "ultima": "2026-08-01"}], "atrasados": [{"fijo": "87", "dias": 1332, "ultima": "2023-05-06"}, {"fijo": "51", "dias": 1192, "ultima": "2023-09-23"}, {"fijo": "42", "dias": 1129, "ultima": "2023-11-25"}, {"fijo": "67", "dias": 989, "ultima": "2024-04-13"}, {"fijo": "16", "dias": 947, "ultima": "2024-05-25"}]}, "mediodia": {"frecuentes": [{"fijo": "13", "veces": 7, "ultima": "2026-07-11"}, {"fijo": "28", "veces": 6, "ultima": "2025-11-22"}, {"fijo": "92", "veces": 5, "ultima": "2026-12-12"}, {"fijo": "80", "veces": 5, "ultima": "2026-10-17"}, {"fijo": "72", "veces": 5, "ultima": "2026-07-04"}], "atrasados": [{"fijo": "07", "dias": 999999, "ultima": "Nunca"}, {"fijo": "09", "dias": 999999, "ultima": "Nunca"}, {"fijo": "16", "dias": 999999, "ultima": "Nunca"}, {"fijo": "41", "dias": 999999, "ultima": "Nunca"}, {"fijo": "67", "dias": 999999, "ultima": "Nunca"}]}, "noche": {"frecuentes": [{"fijo": "15", "veces": 6, "ultima": "2025-12-20"}, {"fijo": "96", "veces": 5, "ultima": "2026-12-12"}, {"fijo": "27", "veces": 5, "ultima": "2026-11-14"}, {"fijo": "06", "veces": 5, "ultima": "2026-07-04"}, {"fijo": "85", "veces": 5, "ultima": "2026-02-14"}], "atrasados": [{"fijo": "19", "dias": 999999, "ultima": "Nunca"}, {"fijo": "21", "dias": 999999, "ultima": "Nunca"}, {"fijo": "33", "dias": 999999, "ultima": "Nunca"}, {"fijo": "42", "dias": 999999, "ultima": "Nunca"}, {"fijo": "55", "dias": 999999, "ultima": "Nunca"}]}}, "Domingo": {"nombre": "Domingo", "todo": {"frecuentes": [{"fijo": "62", "veces": 13, "ultima": "2026-08-16"}, {"fijo": "41", "veces": 10, "ultima": "2026-12-27"}, {"fijo": "34", "veces": 10, "ultima": "2026-12-20"}, {"fijo": "78", "veces": 10, "ultima": "2026-11-29"}, {"fijo": "44", "veces": 9, "ultima": "2026-12-13"}], "atrasados": [{"fijo": "29", "dias": 1800, "ultima": "2022-01-23"}, {"fijo": "27", "dias": 1702, "ultima": "2022-05-01"}, {"fijo": "06", "dias": 1562, "ultima": "2022-09-18"}, {"fijo": "37", "dias": 1534, "ultima": "2022-10-16"}, {"fijo": "45", "dias": 1135, "ultima": "2023-11-19"}]}, "mediodia": {"frecuentes": [{"fijo": "34", "veces": 7, "ultima": "2026-12-20"}, {"fijo": "44", "veces": 6, "ultima": "2026-12-13"}, {"fijo": "58", "veces": 6, "ultima": "2026-10-25"}, {"fijo": "62", "veces": 6, "ultima": "2026-03-29"}, {"fijo": "75", "veces": 6, "ultima": "2025-09-14"}], "atrasados": [{"fijo": "00", "dias": 999999, "ultima": "Nunca"}, {"fijo": "27", "dias": 999999, "ultima": "Nunca"}, {"fijo": "37", "dias": 999999, "ultima": "Nunca"}, {"fijo": "46", "dias": 999999, "ultima": "Nunca"}, {"fijo": "49", "dias": 999999, "ultima": "Nunca"}]}, "noche": {"frecuentes": [{"fijo": "78", "veces": 7, "ultima": "2026-11-29"}, {"fijo": "48", "veces": 7, "ultima": "2026-10-11"}, {"fijo": "62", "veces": 7, "ultima": "2026-08-16"}, {"fijo": "72", "veces": 7, "ultima": "2026-08-09"}, {"fijo": "41", "veces": 6, "ultima": "2026-12-27"}], "atrasados": [{"fijo": "29", "dias": 999999, "ultima": "Nunca"}, {"fijo": "39", "dias": 999999, "ultima": "Nunca"}, {"fijo": "45", "dias": 999999, "ultima": "Nunca"}, {"fijo": "53", "dias": 999999, "ultima": "Nunca"}, {"fijo": "60", "dias": 999999, "ultima": "Nunca"}]}}};
+    const DAY_KEYS = ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"];
+    const DAY_SHORT = {
+      Lunes: "Lun", Martes: "Mar", Miercoles: "Mié",
+      Jueves: "Jue", Viernes: "Vie", Sabado: "Sáb", Domingo: "Dom"
+    };
+    const TANDA_LABEL = { todo: "Todo el día", mediodia: "Mediodía", noche: "Noche" };
+
+    // JS getDay(): 0=Domingo, 1=Lunes, ... 6=Sábado
+    const todayIdx = new Date().getDay();
+    let currentDay = todayIdx === 0 ? "Domingo" : DAY_KEYS[todayIdx - 1];
+    let currentTanda = "todo";
+    let fontStep = 0; // 0=normal(1), 1=grande(1.15), 2=muy grande(1.28)
+    const scales = [1, 1.15, 1.28];
+
+    const daysGrid = document.getElementById("daysGrid");
+    DAY_KEYS.forEach((key) => {
+      const btn = document.createElement("button");
+      btn.className = "btn-day" + (key === currentDay ? " active" : "");
+      btn.textContent = DAY_SHORT[key];
+      btn.dataset.day = key;
+      btn.onclick = () => {
+        currentDay = key;
+        render();
+      };
+      daysGrid.appendChild(btn);
+    });
+
+    document.querySelectorAll(".btn-tanda").forEach((btn) => {
+      btn.onclick = () => {
+        currentTanda = btn.dataset.tanda;
+        render();
+      };
+    });
+
+    document.getElementById("btnFont").onclick = () => {
+      fontStep = (fontStep + 1) % scales.length;
+      document.documentElement.style.setProperty("--scale", scales[fontStep]);
+      const labels = ["A+ Letra grande", "A++ Muy grande", "A Normal"];
+      document.getElementById("btnFont").textContent = labels[fontStep];
+    };
+
+    function render() {
+      document.querySelectorAll(".btn-day").forEach((b) => {
+        b.classList.toggle("active", b.dataset.day === currentDay);
+      });
+      document.querySelectorAll(".btn-tanda").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tanda === currentTanda);
+      });
+
+      const info = DATA[currentDay][currentTanda];
+      const frecList = document.getElementById("frecList");
+      frecList.innerHTML = "";
+      info.frecuentes.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "ball-row";
+        row.innerHTML = `
+          <div class="ball">${item.fijo}</div>
+          <div class="ball-info">
+            <div class="ball-main">Salió ${item.veces} veces</div>
+            <div class="ball-sub">Última vez: ${item.ultima}</div>
+          </div>
+        `;
+        frecList.appendChild(row);
+      });
+
+      const atrasList = document.getElementById("atrasList");
+      atrasList.innerHTML = "";
+      info.atrasados.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "ball-row";
+        const textoDias = item.dias === 999999 ? "Nunca en 5 años" : `${item.dias} días sin salir`;
+        const textoUlt = item.dias === 999999 ? "Sin aparición en esta tanda" : `Última vez: ${item.ultima}`;
+        row.innerHTML = `
+          <div class="ball">${item.fijo}</div>
+          <div class="ball-info">
+            <div class="ball-main">${textoDias}</div>
+            <div class="ball-sub">${textoUlt}</div>
+          </div>
+        `;
+        atrasList.appendChild(row);
+      });
+    }
+
+    document.getElementById("btnVoice").onclick = () => {
+      if (!("speechSynthesis" in window)) {
+        alert("Tu teléfono no tiene lectura en voz alta disponible.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const info = DATA[currentDay][currentTanda];
+      const dayName = DATA[currentDay].nombre;
+      const tandaName = TANDA_LABEL[currentTanda];
+      const frecNums = info.frecuentes.map((x) => `${x.fijo}, ${x.veces} veces`).join(". ");
+      const atrasNums = info.atrasados.map((x) =>
+        x.dias === 999999 ? `${x.fijo}, nunca salió` : `${x.fijo}, ${x.dias} días`
+      ).join(". ");
+      const text = `Bolita Florida para el día ${dayName}, ${tandaName}. Los 5 que más salen son: ${frecNums}. Y los 5 más atrasados son: ${atrasNums}.`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-US";
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    };
+
+    render();
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
